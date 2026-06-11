@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-auth-interceptor"
+version = "0.1.0"
+description = "Centralized ScaleKit email-allowlist interceptor service for Jean Paul MCP servers"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Tim Zenderman" }]
+license = { text = "MIT" }
+dependencies = [
+    "starlette>=0.40.0",
+    "uvicorn>=0.34.0",
+    "scalekit-sdk-python>=2.4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["interceptor"]

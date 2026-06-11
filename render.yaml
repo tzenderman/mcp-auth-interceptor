@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: scalekit-interceptor
+    runtime: python
+    region: ohio
+    plan: starter
+    buildCommand: uv pip install -e .
+    startCommand: uv run python -m interceptor.server
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: MCP_LOG_LEVEL
+        value: INFO
+      # Secrets / config managed in the Render dashboard; do not commit values.
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: SCALEKIT_ENVIRONMENT_URL
+        sync: false
+      - key: SCALEKIT_CLIENT_ID
+        sync: false
+      - key: SCALEKIT_CLIENT_SECRET
+        sync: false
+      - key: SCALEKIT_INTERCEPTOR_SECRET
+        sync: false
