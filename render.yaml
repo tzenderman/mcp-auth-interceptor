@@ -4,11 +4,15 @@ services:
     runtime: python
     region: ohio
     plan: starter
-    buildCommand: uv pip install -e .
-    startCommand: uv run python -m interceptor.server
+    # Install exactly what uv.lock pins (--locked fails the build if the lock is stale
+    # vs pyproject), then run from that environment. Never `uv pip install -e .` (it
+    # re-resolves from the pyproject ranges) or `uv run` (it re-syncs at startup with
+    # the image's own uv). pip and uv come hash-checked from
+    # scripts/bootstrap-requirements.txt; Python from .python-version (never set
+    # PYTHON_VERSION on the service: it overrides it).
+    buildCommand: ./scripts/install_deps.sh
+    startCommand: .venv/bin/python -m interceptor.server
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.0
       - key: MCP_LOG_LEVEL
         value: INFO
       # Secrets / config managed in the Render dashboard; do not commit values.

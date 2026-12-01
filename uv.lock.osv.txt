@@ -1,0 +1,17 @@
+# osv-scanner 2.7.0 on 2026-12-01: uv.lock and scripts/bootstrap-requirements.txt
+# setuptools 82.0.1: every scalekit-sdk-python release through 2.26.0 requires setuptools<83, so the
+# fixes (83.0.0, 84.1.0) can't be installed. PYSEC-2026-3447 is about MANIFEST.in excludes when building
+# sdists on macOS file systems; setuptools only runs inside scalekit at runtime here.
+Scanned uv.lock file and found 55 packages
+Scanned scripts/bootstrap-requirements.txt file and found 2 packages
+
+Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 1 Low, 0 Unknown) from 1 ecosystem.
+2 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+------------+---------+---------------+---------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE    | VERSION | FIXED VERSION | SOURCE  |
++-------------------------------------+------+-----------+------------+---------+---------------+---------+
+| https://osv.dev/PYSEC-2026-3447     | 6.1  | PyPI      | setuptools | 82.0.1  | 83.0.0        | uv.lock |
+| https://osv.dev/GHSA-h35f-9h28-mq5c |      |           |            |         |               |         |
+| https://osv.dev/GHSA-xmj3-9gf7-h52w | 1.0  | PyPI      | setuptools | 82.0.1  | 84.1.0        | uv.lock |
++-------------------------------------+------+-----------+------------+---------+---------------+---------+

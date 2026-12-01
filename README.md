@@ -31,12 +31,19 @@ returns `{"decision": "ALLOW"}` or `{"decision": "DENY", "error": {...}}` based 
 
 ## Deploy
 
-Deploys on Render via `render.yaml`. Build `uv pip install -e .`, start `uv run python -m interceptor.server`
-(binds `$PORT` / `0.0.0.0`). After deploy, point the ScaleKit environment's two interceptors at this
-service's `/auth/interceptors/*` URLs.
+Deploys on Render via `render.yaml` (the service isn't Blueprint-synced, so a build or start command
+change is also made in the dashboard). Build `./scripts/install_deps.sh`, start
+`.venv/bin/python -m interceptor.server` (binds `$PORT` / `0.0.0.0`). After deploy, point the ScaleKit
+environment's two interceptors at this service's `/auth/interceptors/*` URLs.
+
+Dependencies are pinned: the build installs exactly `uv.lock` (`--locked`, every package hash-checked),
+with pip and uv themselves hash-checked from `scripts/bootstrap-requirements.txt`. Python comes from
+`.python-version`. `[tool.uv] exclude-newer` in `pyproject.toml` is the resolution cutoff; to refresh
+the lock, move it forward on purpose, run `uv lock --upgrade`, then osv-scanner, and keep the report
+in `uv.lock.osv.txt`. Tests: `uv sync && .venv/bin/python -m pytest`.
 
 ## Run locally
 
 ```bash
-uv run python -m interceptor.server
+uv sync && .venv/bin/python -m interceptor.server
 ```
