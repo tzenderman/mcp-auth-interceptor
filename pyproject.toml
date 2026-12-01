@@ -7,7 +7,7 @@ name = "mcp-auth-interceptor"
 version = "0.1.0"
 description = "Centralized ScaleKit email-allowlist interceptor service for Jean Paul MCP servers"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 authors = [{ name = "Tim Zenderman" }]
 license = { text = "MIT" }
 dependencies = [
@@ -18,3 +18,13 @@ dependencies = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["interceptor"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+# Resolve only releases published before this date (a cooldown before new versions ship).
+# Move it forward on purpose when refreshing uv.lock, then rescan with osv-scanner.
+exclude-newer = "2026-11-10T00:00:00Z"
